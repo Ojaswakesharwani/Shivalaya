@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shivalaya Hotel &amp; Restaurant · Beohari, Madhya Pradesh</title>
+  <meta name="description" content="Shivalaya Hotel &amp; Restaurant on Sukha Road, opposite Civil Hospital, Beohari. Order fresh vegetarian food for home delivery or book comfortable AC rooms 24x7." />
+  <meta name="theme-color" content="#581313" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Shivalaya Hotel & Restaurant home">
+        <span class="brand-crest">
+          <img src="./assets/icon.svg" alt="" width="34" height="34" />
+        </span>
+        <span class="brand-copy">
+          <strong>Shivalaya</strong>
+          <span>Hotel &amp; Restaurant · Beohari</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#menu">Menu</a>
+        <a href="#rooms">Rooms &amp; Stay</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="bag-trigger" id="headerBagBtn" aria-label="Open order bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Bag</span>
+          <span class="bag-badge tabular" id="headerBagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero" id="top" aria-label="Welcome to Shivalaya">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Sukha Road · Opposite Civil Hospital · Beohari</span>
+          <h1>A stay that feels like home.</h1>
+          <p class="hero-hindi">“Ghar se door, par swaad wahi apna.”</p>
+          <p class="hero-lead">
+            Thoughtful comfort, heartfelt hospitality, and freshly cooked vegetarian Indian food—served with unhurried <em>seva</em> at our dining hall, delivered across Beohari, or waiting upstairs in a quiet room.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn-primary">
+              <span>Order Food</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#rooms" class="btn-quiet">
+              <span>Book a Room</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-facts" aria-label="Service highlights">
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Hotel Open 24×7 · Kitchen 8:00 AM – 11:00 PM
+            </span>
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7l-8 10-5-5"/></svg>
+              Free Delivery in Beohari above ₹499
+            </span>
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +91 90096 01726
+            </span>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <div class="hero-photo-wrap">
+            <img
+              src="./assets/hero-img.png"
+              alt="Shivalaya Hotel and Restaurant building facade on Sukha Road, Beohari"
+              id="heroParallaxImg"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="hero-photo-caption">
+            <strong>Shivalaya Hotel &amp; Restaurant</strong>
+            <span>Sukha Road · Beohari, MP</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
