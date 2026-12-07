@@ -86,8 +86,18 @@ const els = {
   staySummaryPill: document.getElementById('staySummaryPill'),
   roomsGrid: document.getElementById('roomsGrid'),
   roomModalBackdrop: document.getElementById('roomModalBackdrop'),
-  roomModalContent: document.getElementById('roomModalContent')
+  roomModalContent: document.getElementById('roomModalContent'),
+  toastPill: document.getElementById('toastPill')
 };
+
+let toastTimer = null;
+function showToast(msg) {
+  if (!els.toastPill) return;
+  els.toastPill.textContent = msg;
+  els.toastPill.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toastPill.classList.remove('is-visible'), 2200);
+}
 
 // 1. Subtle Hero Parallax & Scroll Reveal
 function initMotion() {
@@ -261,7 +271,12 @@ function adjustCart(dishId, delta) {
 
   updateCartIndicators();
   renderMenu();
-  renderCartDrawer();
+  if (els.cartDrawer.classList.contains('is-open')) {
+    renderCartDrawer();
+  } else if (delta > 0) {
+    const dish = MENU_ITEMS.find((m) => m.id === dishId);
+    if (dish) showToast(`Added ${dish.name} to bag`);
+  }
 }
 
 function openCart() {
