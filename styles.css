@@ -1156,3 +1156,244 @@ h1, h2, h3, h4, .serif {
   .mobile-bag-bar { display: none !important; }
 }
 
+/* ==========================================================================
+   Rooms & Stay Booking Section
+   ========================================================================== */
+.booking-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  align-items: end;
+  background: var(--maroon-deep);
+  color: var(--bg-ivory);
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-brass);
+  box-shadow: var(--shadow-warm);
+  margin-bottom: 32px;
+}
+
+.booking-bar label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 6px;
+}
+
+.booking-input {
+  width: 100%;
+  background: rgba(255, 253, 249, 0.1);
+  border: 1px solid rgba(223, 186, 116, 0.34);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--bg-ivory);
+  font-size: 0.92rem;
+}
+
+.booking-input option {
+  background: var(--maroon-deep);
+  color: var(--bg-ivory);
+}
+
+.booking-input:focus {
+  outline: none;
+  border-color: var(--brass-light);
+}
+
+.stay-summary-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  background: rgba(255, 253, 249, 0.08);
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+  font-size: 0.86rem;
+  color: var(--bg-cream);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-warm);
+  border-color: var(--border-brass);
+}
+
+.room-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--maroon-deep);
+}
+
+.room-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.room-card:hover .room-media img {
+  transform: scale(1.04);
+}
+
+.room-avail {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(250, 245, 238, 0.94);
+  color: var(--veg-green);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 111, 64, 0.25);
+}
+
+.room-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.room-cat {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass-dark);
+  margin-bottom: 4px;
+}
+
+.room-body h3 {
+  font-size: 1.38rem;
+  color: var(--maroon-deep);
+}
+
+.room-rate {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.room-rate strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--maroon);
+}
+
+.room-rate span {
+  font-size: 0.74rem;
+  color: var(--ink-subtle);
+}
+
+.room-desc {
+  margin: 10px 0 14px;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+}
+
+.amenity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.amenity-chip {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.room-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-stay-est {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.room-stay-est strong {
+  display: block;
+  color: var(--maroon-deep);
+  font-size: 0.96rem;
+}
+
+/* Booking Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 22, 18, 0.54);
+  backdrop-filter: blur(4px);
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: min(500px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-brass);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(24, 10, 6, 0.34);
+  padding: 24px;
+  transform: translateY(10px);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0);
+}
+
+

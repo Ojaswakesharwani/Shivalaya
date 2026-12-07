@@ -141,7 +141,51 @@
         <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- 3. ROOMS & STAY BOOKING -->
+    <section class="section-band section-cream" id="rooms" aria-labelledby="roomsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Hotel Rooms · Open 24×7</span>
+          <h2 id="roomsHeading">Restful rooms right on Sukha Road.</h2>
+          <p>
+            Clean AC rooms and family suites opposite Civil Hospital, Beohari—with round-the-clock reception, hot water, and room-service dining.
+          </p>
+        </div>
+
+        <form class="booking-bar reveal" id="stayFilterForm" aria-label="Check room availability">
+          <div>
+            <label for="checkInInput">Check-In</label>
+            <input type="date" id="checkInInput" class="booking-input" required />
+          </div>
+          <div>
+            <label for="checkOutInput">Check-Out</label>
+            <input type="date" id="checkOutInput" class="booking-input" required />
+          </div>
+          <div>
+            <label for="guestsSelect">Guests</label>
+            <select id="guestsSelect" class="booking-input">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests (Family)</option>
+            </select>
+          </div>
+          <div class="stay-summary-pill" id="staySummaryPill" aria-live="polite">
+            <strong class="tabular">1 Night · 2 Guests</strong>
+            <span>Pay at hotel counter</span>
+          </div>
+        </form>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- ROOM BOOKING MODAL -->
+  <div class="modal-backdrop" id="roomModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal-dialog" id="roomModalContent"></div>
+  </div>
 
   <!-- SLIDE-IN CART DRAWER -->
   <div class="drawer-backdrop" id="cartBackdrop"></div>

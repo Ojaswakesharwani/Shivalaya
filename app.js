@@ -1,4 +1,4 @@
-import { BUSINESS_INFO, MENU_CATEGORIES, MENU_ITEMS } from './data.js';
+import { BUSINESS_INFO, MENU_CATEGORIES, MENU_ITEMS, ROOMS } from './data.js';
 
 // Strict Indian Hospitality Checkout Validators
 export const NAME_REGEX = /^[A-Za-z\u0900-\u097F]+(?:\s+[A-Za-z\u0900-\u097F]+)*$/;
@@ -79,7 +79,14 @@ const els = {
   cartDrawer: document.getElementById('cartDrawer'),
   closeCartBtn: document.getElementById('closeCartBtn'),
   cartDrawerBody: document.getElementById('cartDrawerBody'),
-  cartDrawerFooter: document.getElementById('cartDrawerFooter')
+  cartDrawerFooter: document.getElementById('cartDrawerFooter'),
+  checkInInput: document.getElementById('checkInInput'),
+  checkOutInput: document.getElementById('checkOutInput'),
+  guestsSelect: document.getElementById('guestsSelect'),
+  staySummaryPill: document.getElementById('staySummaryPill'),
+  roomsGrid: document.getElementById('roomsGrid'),
+  roomModalBackdrop: document.getElementById('roomModalBackdrop'),
+  roomModalContent: document.getElementById('roomModalContent')
 };
 
 // 1. Subtle Hero Parallax & Scroll Reveal
@@ -629,6 +636,211 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && els.cartDrawer.classList.contains('is-open')) {
     closeCart();
   }
+  if (e.key === 'Escape' && els.roomModalBackdrop.classList.contains('is-open')) {
+    closeRoomModal();
+  }
+});
+
+// 4. Hotel Room Availability & Booking Request Modal
+function toIsoDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function addDays(isoStr, days) {
+  const d = new Date(`${isoStr}T00:00:00`);
+  d.setDate(d.getDate() + days);
+  return toIsoDate(d);
+}
+
+function getStayDetails() {
+  const checkIn = els.checkInInput.value;
+  const checkOut = els.checkOutInput.value;
+  const guests = Number(els.guestsSelect.value || 2);
+  const diff = Math.round((new Date(`${checkOut}T00:00:00`) - new Date(`${checkIn}T00:00:00`)) / 86400000);
+  const nights = Math.max(1, Number.isFinite(diff) ? diff : 1);
+  return { checkIn, checkOut, guests, nights };
+}
+
+function initStayDates() {
+  const today = new Date();
+  const todayIso = toIsoDate(today);
+  const tomorrowIso = addDays(todayIso, 1);
+
+  els.checkInInput.min = todayIso;
+  els.checkInInput.value = todayIso;
+  els.checkOutInput.min = tomorrowIso;
+  els.checkOutInput.value = tomorrowIso;
+
+  const syncDates = () => {
+    const minOut = addDays(els.checkInInput.value || todayIso, 1);
+    els.checkOutInput.min = minOut;
+    if (!els.checkOutInput.value || els.checkOutInput.value <= els.checkInInput.value) {
+      els.checkOutInput.value = minOut;
+    }
+    renderRooms();
+  };
+
+  els.checkInInput.addEventListener('change', syncDates);
+  els.checkOutInput.addEventListener('change', syncDates);
+  els.guestsSelect.addEventListener('change', renderRooms);
+}
+
+function renderRooms() {
+  const stay = getStayDetails();
+  els.staySummaryPill.innerHTML = `
+    <strong class="tabular">${stay.nights} ${stay.nights === 1 ? 'Night' : 'Nights'} · ${stay.guests} ${stay.guests === 1 ? 'Guest' : 'Guests'}</strong>
+    <span>Pay at hotel counter · 24×7 Check-in</span>
+  `;
+
+  const eligible = ROOMS.filter((r) => r.maxGuests >= stay.guests);
+  els.roomsGrid.innerHTML = eligible
+    .map((room) => {
+      const estTotal = room.price * stay.nights;
+      return `
+        <article class="room-card">
+          <div class="room-media">
+            <img src="${escapeHtml(room.image)}" alt="${escapeHtml(room.name)} at Shivalaya Hotel Beohari" loading="lazy" />
+            <span class="room-avail">Available · ${room.availableCount} rooms</span>
+          </div>
+          <div class="room-body">
+            <div class="room-head">
+              <div>
+                <span class="room-cat">${escapeHtml(room.category)} · ${escapeHtml(room.size)}</span>
+                <h3>${escapeHtml(room.name)}</h3>
+              </div>
+              <div class="room-rate">
+                <strong class="tabular">${formatINR(room.price)}</strong>
+                <span>per night</span>
+              </div>
+            </div>
+            <p class="room-desc">${escapeHtml(room.description)}</p>
+            <div class="amenity-list">
+              <span class="amenity-chip">Up to ${room.maxGuests} Guests</span>
+              ${room.amenities.map((a) => `<span class="amenity-chip">${escapeHtml(a)}</span>`).join('')}
+            </div>
+            <div class="room-footer">
+              <div class="room-stay-est">
+                <span>${stay.nights} ${stay.nights === 1 ? 'night' : 'nights'} estimate</span>
+                <strong class="tabular">${formatINR(estTotal)}</strong>
+              </div>
+              <button type="button" class="btn-primary" data-book-room="${escapeHtml(room.id)}" style="padding:10px 18px; font-size:0.86rem;">
+                Request Booking
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function openRoomModal(roomId) {
+  const room = ROOMS.find((r) => r.id === roomId);
+  if (!room) return;
+  const stay = getStayDetails();
+  const total = room.price * stay.nights;
+
+  els.roomModalContent.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+      <div>
+        <span class="eyebrow">Room Reservation Request</span>
+        <h3 id="roomModalTitle" style="font-size:1.5rem; color:var(--maroon-deep); margin-top:6px;">${escapeHtml(room.name)}</h3>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeRoomModalBtn" aria-label="Close room booking">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-totals" style="margin-top:0; margin-bottom:16px;">
+      <div class="cart-total-line"><span>Check-In → Check-Out</span><strong class="tabular">${escapeHtml(stay.checkIn)} → ${escapeHtml(stay.checkOut)}</strong></div>
+      <div class="cart-total-line"><span>Duration &amp; Guests</span><span>${stay.nights} ${stay.nights === 1 ? 'Night' : 'Nights'} · ${stay.guests} ${stay.guests === 1 ? 'Guest' : 'Guests'}</span></div>
+      <div class="cart-total-line is-grand"><span>Estimated Total (Pay at Hotel)</span><span class="tabular">${formatINR(total)}</span></div>
+    </div>
+
+    <form id="roomBookingForm" novalidate>
+      <div class="field-group">
+        <label for="roomGuestName">Guest Full Name *</label>
+        <input id="roomGuestName" type="text" class="field-input" placeholder="e.g. Ananya Shukla" required />
+        <p class="field-error" id="errRoomName"></p>
+      </div>
+      <div class="field-group">
+        <label for="roomGuestPhone">10-Digit Indian Mobile *</label>
+        <input id="roomGuestPhone" type="tel" inputmode="numeric" class="field-input" placeholder="e.g. 9876543210" required />
+        <p class="field-error" id="errRoomPhone"></p>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;">Confirm Room Request</button>
+    </form>
+  `;
+
+  els.roomModalBackdrop.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+
+  document.getElementById('closeRoomModalBtn').addEventListener('click', closeRoomModal);
+  document.getElementById('roomGuestName').focus();
+
+  const form = document.getElementById('roomBookingForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById('roomGuestName');
+    const phoneEl = document.getElementById('roomGuestPhone');
+    const errName = validateGuestName(nameEl.value);
+    const errPhone = validateIndianPhone(phoneEl.value);
+
+    document.getElementById('errRoomName').textContent = errName;
+    document.getElementById('errRoomPhone').textContent = errPhone;
+    nameEl.classList.toggle('is-invalid', Boolean(errName));
+    phoneEl.classList.toggle('is-invalid', Boolean(errPhone));
+
+    if (errName || errPhone) {
+      (errName ? nameEl : phoneEl).focus();
+      return;
+    }
+
+    const ref = `SHV-RM-${Math.floor(10000 + Math.random() * 90000)}`;
+    const cleanPhone = normalizeIndianMobile(phoneEl.value);
+    els.roomModalContent.innerHTML = `
+      <div class="receipt-card" style="border:none; padding:4px;">
+        <div class="receipt-head">
+          <span class="receipt-badge">Booking Request Logged</span>
+          <h4 style="font-size:1.38rem; color:var(--maroon-deep);">${escapeHtml(BUSINESS_INFO.name)}</h4>
+          <p class="receipt-biz-meta">
+            ${escapeHtml(BUSINESS_INFO.address)}<br />
+            Front Desk: ${escapeHtml(BUSINESS_INFO.phoneDisplay)} · Ref: <strong>${ref}</strong>
+          </p>
+        </div>
+        <div class="receipt-rows">
+          <div class="receipt-row"><span>Room</span><strong>${escapeHtml(room.name)}</strong></div>
+          <div class="receipt-row"><span>Guest</span><strong>${escapeHtml(nameEl.value.trim())} (+91 ${escapeHtml(cleanPhone)})</strong></div>
+          <div class="receipt-row"><span>Dates</span><span class="tabular">${escapeHtml(stay.checkIn)} to ${escapeHtml(stay.checkOut)} (${stay.nights} nights)</span></div>
+          <div class="receipt-row"><span>Payment</span><strong>Pay at Hotel Counter</strong></div>
+          <div class="receipt-row" style="font-weight:700; color:var(--maroon-deep); margin-top:6px;"><span>Stay Estimate</span><span class="tabular">${formatINR(total)}</span></div>
+        </div>
+        <div class="receipt-thanks">
+          <strong>Dhanyavaad — Thank you for choosing Shivalaya.</strong><br />
+          Our 24×7 front desk will confirm arrival details on +91 ${escapeHtml(cleanPhone)}.
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; margin-top:16px;" id="doneRoomBtn">Done</button>
+      </div>
+    `;
+    document.getElementById('doneRoomBtn').addEventListener('click', closeRoomModal);
+  });
+}
+
+function closeRoomModal() {
+  els.roomModalBackdrop.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+els.roomsGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-book-room]');
+  if (btn) openRoomModal(btn.dataset.bookRoom);
+});
+
+els.roomModalBackdrop.addEventListener('click', (e) => {
+  if (e.target === els.roomModalBackdrop) closeRoomModal();
 });
 
 // Boot
@@ -636,3 +848,5 @@ initMotion();
 renderCategoryTabs();
 renderMenu();
 updateCartIndicators();
+initStayDates();
+renderRooms();
